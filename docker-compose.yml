@@ -1,0 +1,26 @@
+services:
+  localstack:
+    image: localstack/localstack
+    container_name: localstack
+    ports:
+      - "4566:4566"
+    environment:
+      # Desde março de 2026 o LocalStack exige um token (o plano gratuito serve)
+      - LOCALSTACK_AUTH_TOKEN=${LOCALSTACK_AUTH_TOKEN}
+      - SERVICES=s3,dynamodb,lambda,iam,logs
+    volumes:
+      # Necessário para o LocalStack criar os contêineres que rodam a Lambda
+      - /var/run/docker.sock:/var/run/docker.sock
+
+  app:
+    build: .
+    container_name: galeria-app
+    ports:
+      - "3000:3000"
+    environment:
+      # Dentro da rede do Docker, o LocalStack é encontrado pelo nome do serviço
+      - AWS_ENDPOINT=http://localstack:4566
+    depends_on:
+      - localstack
+    # O setup espera o LocalStack ficar pronto; se mesmo assim falhar, o contêiner tenta de novo
+    restart: on-failure

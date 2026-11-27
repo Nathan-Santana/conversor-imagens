@@ -1,0 +1,11 @@
+{
+  "name": "processar-imagem",
+  "version": "1.0.0",
+  "description": "Lambda que reduz e converte para preto e branco as imagens enviadas ao S3",
+  "main": "index.js",
+  "private": true,
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.600.0",
+    "jimp": "^0.22.12"
+  }
+}

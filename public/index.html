@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Galeria LocalStack</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>Galeria LocalStack</h1>
+    <p>Imagens no S3 · contas no DynamoDB · processamento com Lambda</p>
+  </header>
+
+  <main class="conteudo">
+    <!-- Parte 2: contas e autenticação (DynamoDB) -->
+    <section class="cartao" id="secao-conta">
+      <h2>Conta</h2>
+
+      <div id="conta-deslogado">
+        <div class="abas">
+          <button type="button" class="aba ativa" data-aba="entrar">Entrar</button>
+          <button type="button" class="aba" data-aba="criar">Criar conta</button>
+        </div>
+
+        <form id="form-entrar" class="formulario">
+          <label>E-mail <input type="email" name="email" required autocomplete="email"></label>
+          <label>Senha <input type="password" name="senha" required autocomplete="current-password"></label>
+          <button type="submit">Entrar</button>
+        </form>
+
+        <form id="form-criar" class="formulario oculto">
+          <label>Nome <input type="text" name="nome" required autocomplete="name"></label>
+          <label>E-mail <input type="email" name="email" required autocomplete="email"></label>
+          <label>Senha <input type="password" name="senha" required minlength="6" autocomplete="new-password"></label>
+          <button type="submit">Criar conta</button>
+        </form>
+        <p id="msg-conta" class="mensagem" role="status"></p>
+      </div>
+
+      <div id="conta-logado" class="oculto">
+        <p class="boas-vindas">Olá, <strong id="usuario-nome"></strong></p>
+        <dl class="dados-usuario">
+          <dt>E-mail</dt><dd id="usuario-email"></dd>
+          <dt>Conta criada em</dt><dd id="usuario-criado"></dd>
+        </dl>
+        <p class="dica">Esses dados foram lidos do DynamoDB agora.</p>
+        <button type="button" id="botao-sair" class="secundario">Sair</button>
+      </div>
+    </section>
+
+    <!-- Parte 1: upload para o S3 -->
+    <section class="cartao" id="secao-upload">
+      <h2>Enviar imagem</h2>
+      <form id="form-upload" class="formulario">
+        <label class="seletor">
+          <input type="file" name="imagem" id="campo-imagem" accept="image/jpeg,image/png,image/gif,image/bmp" required>
+          <span id="nome-arquivo">Escolher imagem (JPG, PNG, GIF ou BMP, até 5 MB)</span>
+        </label>
+        <img id="previa" class="previa oculto" alt="Prévia da imagem escolhida">
+        <button type="submit">Enviar para o S3</button>
+      </form>
+      <p id="msg-upload" class="mensagem" role="status"></p>
+    </section>
+
+    <!-- Parte 1 e 3: lista, download e resultado da Lambda -->
+    <section class="cartao largo" id="secao-galeria">
+      <div class="cabecalho-galeria">
+        <h2>Imagens no bucket</h2>
+        <button type="button" id="botao-atualizar" class="secundario">Atualizar</button>
+      </div>
+      <p class="dica">Depois do upload, a Lambda gera uma versão reduzida e em preto e branco no bucket <code>imagens-processadas</code>.</p>
+      <p id="msg-galeria" class="mensagem" role="status"></p>
+      <ul id="galeria" class="galeria"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

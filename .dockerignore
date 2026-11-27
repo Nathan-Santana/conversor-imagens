@@ -1,0 +1,4 @@
+node_modules
+lambda/processar-imagem/node_modules
+.env
+.git
